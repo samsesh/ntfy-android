@@ -558,10 +558,10 @@ class PublishFragment : DialogFragment() {
                 )
                 
                 withContext(Dispatchers.Main) {
-                    if (!isAdded) return@withContext
+                    val context = context ?: return@withContext
                     publishing = false
                     cancelFn = null
-                    Toast.makeText(requireContext(), R.string.publish_dialog_message_published, Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, R.string.publish_dialog_message_published, Toast.LENGTH_SHORT).show()
                     publishListener?.onPublished()
                     dismiss()
                 }
