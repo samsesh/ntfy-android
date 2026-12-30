@@ -617,8 +617,8 @@ class PublishFragment : DialogFragment() {
         uploadProgress.visibility = View.GONE
         uploadProgressText.visibility = View.GONE
         enableView(true)
-        if (isAdded) {
-            Toast.makeText(requireContext(), R.string.publish_dialog_upload_cancelled, Toast.LENGTH_SHORT).show()
+        context?.let {
+            Toast.makeText(it, R.string.publish_dialog_upload_cancelled, Toast.LENGTH_SHORT).show()
         }
     }
 
