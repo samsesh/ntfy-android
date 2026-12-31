@@ -422,7 +422,8 @@ class PublishFragment : DialogFragment() {
 
     private fun showKeyboard(view: View) {
         view.postDelayed({
-            val imm = requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
+            val context = context ?: return@postDelayed // Dialog may be dismissed by now
+            val imm = context.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
             imm?.showSoftInput(view, InputMethodManager.SHOW_IMPLICIT)
         }, 100)
     }
@@ -485,8 +486,9 @@ class PublishFragment : DialogFragment() {
         super.onResume()
         // Show keyboard after the dialog is fully visible
         messageText.postDelayed({
+            val context = context ?: return@postDelayed // Dialog may be dismissed by now
             messageText.requestFocus()
-            val imm = requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
+            val imm = context.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
             imm?.showSoftInput(messageText, InputMethodManager.SHOW_IMPLICIT)
         }, 200)
     }
@@ -556,10 +558,10 @@ class PublishFragment : DialogFragment() {
                 )
                 
                 withContext(Dispatchers.Main) {
-                    if (!isAdded) return@withContext
+                    val context = context ?: return@withContext
                     publishing = false
                     cancelFn = null
-                    Toast.makeText(requireContext(), R.string.publish_dialog_message_published, Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, R.string.publish_dialog_message_published, Toast.LENGTH_SHORT).show()
                     publishListener?.onPublished()
                     dismiss()
                 }
@@ -615,8 +617,8 @@ class PublishFragment : DialogFragment() {
         uploadProgress.visibility = View.GONE
         uploadProgressText.visibility = View.GONE
         enableView(true)
-        if (isAdded) {
-            Toast.makeText(requireContext(), R.string.publish_dialog_upload_cancelled, Toast.LENGTH_SHORT).show()
+        context?.let {
+            Toast.makeText(it, R.string.publish_dialog_upload_cancelled, Toast.LENGTH_SHORT).show()
         }
     }
 
